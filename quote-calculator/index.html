@@ -1,0 +1,1969 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Contractor Quote Comparison Calculator | Compare Up to 4 Bids Online</title>
+  <meta name="description" content="Compare up to 4 contractor quotes free in your browser — line-item totals, automatic lowest-price highlight, a 5-criteria weighted score, 8-point red-flag checklist and CSV export. No sign-up, nothing uploaded.">
+  <meta name="author" content="Hanji &amp; Hearth">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#FAF8F4">
+  <link rel="canonical" href="https://silkmini9012-bit.github.io/hanji-and-hearth-portfolio/quote-calculator/">
+  <link rel="icon" type="image/png" href="assets/img/brand/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hanji &amp; Hearth">
+  <meta property="og:title" content="Free Contractor Quote Comparison Calculator | Compare Up to 4 Bids Online">
+  <meta property="og:description" content="Enter up to 4 contractor bids and get an instant weighted ranking, lowest-price highlight, 8-point red-flag checklist and CSV export. Free, private, runs entirely in your browser.">
+  <meta property="og:url" content="https://silkmini9012-bit.github.io/hanji-and-hearth-portfolio/quote-calculator/">
+  <meta property="og:image" content="https://silkmini9012-bit.github.io/hanji-and-hearth-portfolio/assets/img/covers/contractor-quote-comparison-matrix.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Contractor Quote Comparison Calculator">
+  <meta name="twitter:description" content="Compare up to 4 contractor quotes with a 5-criteria weighted score, lowest-price highlight and 8-point red-flag checklist — free, in your browser.">
+  <link rel="preload" href="assets/fonts/PlayfairDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Contractor Quote Comparison Calculator",
+        "url": "https://silkmini9012-bit.github.io/hanji-and-hearth-portfolio/quote-calculator/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any modern web browser",
+        "browserRequirements": "Requires JavaScript",
+        "description": "Free online calculator that compares up to 4 contractor quotes with line-item totals, a 5-criteria weighted score, automatic lowest-price highlight and an 8-point red-flag checklist.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "Hanji & Hearth" },
+        "isPartOf": { "@type": "WebSite", "name": "Hanji & Hearth", "url": "https://silkmini9012-bit.github.io/hanji-and-hearth-portfolio/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is the price score calculated?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The lowest total gets a price score of 10. Every other bid is scored in proportion: lowest total divided by that contractor's total, multiplied by 10. A bid that is twice the lowest price scores 5." }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the weighted score worked out?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Each of the five criteria gets a 1 to 10 score. The weighted score is the sum of each criterion score multiplied by its weight, divided by the total weight, so the weights are normalised to 100 percent automatically. The highest weighted score is ranked number one." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are contingency and tax handled the same way for every contractor?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The contingency reserve and tax rate are applied to every line-item subtotal in the same way, so the comparison stays fair. Enter 0 percent to switch either one off." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this quote comparison calculator really free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every calculation runs in your browser. There is no sign-up, no paywall and no upload; your numbers never leave the page and are not stored anywhere." }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the paid workbook include that the free calculator does not?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The free calculator covers 4 contractors, 5 weighted criteria, 8 red flags and CSV export. The Contractor Quote Comparison Matrix at $11.99 adds 7 connected tabs, 16 line items per contractor, 8 weighted criteria with automatic price conversion, a 6-stage payment schedule with a deposit-over-30% warning, a 20-point red-flag checklist per contractor, and sample plus blank workbooks for Excel and Google Sheets." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    /* ==========================================================================
+       Hanji & Hearth — Free Contractor Quote Comparison Calculator
+       Palette: ivory #FAF8F4 · terracotta #B5522B · ink #1F1F1F
+       No external libraries, no network calls: all calculation happens locally.
+       ========================================================================== */
+    @font-face {
+      font-family: 'Playfair Display';
+      font-style: normal;
+      font-weight: 500 700;
+      font-display: swap;
+      src: url('assets/fonts/PlayfairDisplay-Variable.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      font-style: italic;
+      font-weight: 500;
+      font-display: swap;
+      src: url('assets/fonts/PlayfairDisplay-Italic.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url('assets/fonts/Inter-Variable.woff2') format('woff2');
+    }
+
+    :root {
+      --cream: #FAF8F4;
+      --cream-2: #F2EEE5;
+      --card: #FFFFFF;
+      --line: #E5DFD4;
+      --line-strong: #D2C9B9;
+      --terracotta: #B5522B;
+      --terracotta-dark: #96421F;
+      --ink: #1F1F1F;
+      --muted: #625E57;
+      --soft: #F8F1E7;
+      --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --max: 1180px;
+      --shadow: 0 2px 4px rgba(31, 31, 31, .04), 0 18px 40px -24px rgba(31, 31, 31, .4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button, input, select { font: inherit; color: inherit; }
+    ::selection { background: var(--terracotta); color: #FAF8F4; }
+
+    .container { width: min(100% - 48px, var(--max)); margin-inline: auto; }
+    .muted { color: var(--muted); font-weight: 400; }
+
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 200;
+      background: var(--ink); color: var(--cream); padding: 10px 18px;
+      border-radius: 8px; font-size: .85rem; text-decoration: none; transition: top .2s;
+    }
+    .skip-link:focus { top: 12px; }
+
+    :focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 248, 244, .92);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229, 223, 212, .85);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 70px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-width: 0; }
+    .brand-mark { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-strong); flex: none; }
+    .brand-name {
+      font-family: var(--serif); font-weight: 600; font-size: 1.08rem;
+      letter-spacing: .15em; text-transform: uppercase; white-space: nowrap;
+    }
+    .brand-name em { font-style: italic; font-weight: 500; color: var(--terracotta); letter-spacing: 0; }
+    .site-nav { display: flex; align-items: center; gap: 28px; }
+    .site-nav > a {
+      font-size: .76rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase;
+      text-decoration: none; color: var(--ink); position: relative; padding: 6px 0;
+    }
+    .site-nav > a:not(.nav-cta)::after {
+      content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px;
+      background: var(--terracotta); transition: right .25s ease;
+    }
+    .site-nav > a:not(.nav-cta):hover::after { right: 0; }
+    .site-nav > a.nav-cta {
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      border: 1px solid var(--ink); border-radius: 999px; padding: 9px 16px;
+      transition: background .2s, color .2s;
+    }
+    .site-nav > a.nav-cta:hover { background: var(--ink); color: var(--cream); }
+    .cta-short { display: none; }
+
+    /* ---------- Buttons & shared ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 50px; padding: 0 24px; border-radius: 999px;
+      font-family: var(--sans); font-size: .9rem; font-weight: 600; letter-spacing: .01em;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; background: transparent;
+      transition: transform .18s ease, background .2s, color .2s, border-color .2s, box-shadow .2s;
+    }
+    .btn-sm { min-height: 44px; padding: 0 18px; font-size: .84rem; }
+    .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+    .btn-primary {
+      background: var(--terracotta); color: #FAF8F4;
+      box-shadow: 0 12px 26px -14px rgba(181, 82, 43, .9);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--terracotta-dark); transform: translateY(-1px); }
+    .btn-ghost { border-color: var(--line-strong); color: var(--ink); background: transparent; }
+    .btn-ghost:hover:not(:disabled) { border-color: var(--ink); background: rgba(31, 31, 31, .04); }
+    .btn-cream { background: var(--cream); color: var(--ink); box-shadow: 0 12px 26px -14px rgba(0, 0, 0, .65); }
+    .btn-cream:hover { background: #FFFFFF; transform: translateY(-1px); }
+
+    .eyebrow {
+      display: flex; align-items: center; gap: 12px; margin: 0 0 18px;
+      font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--terracotta); line-height: 1.4;
+    }
+    .eyebrow-line { display: inline-block; width: 30px; height: 1px; background: currentColor; flex: none; }
+
+    .section { padding: 72px 0; }
+    .sec-head { max-width: 720px; margin-bottom: 34px; }
+    .sec-head h2 {
+      font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 3.4vw, 2.85rem);
+      line-height: 1.1; letter-spacing: -.01em; margin: 0 0 14px; text-wrap: balance;
+    }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
+
+    .chip {
+      display: inline-flex; align-items: center; white-space: nowrap;
+      font-size: .64rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+      padding: 4px 9px; border-radius: 999px; line-height: 1.3; vertical-align: middle;
+    }
+    .chip-solid { background: var(--terracotta); color: #FAF8F4; }
+    .chip-low { background: var(--soft); color: var(--terracotta-dark); border: 1px solid #E3C3AF; }
+
+    .risk-chip {
+      display: inline-flex; align-items: center; white-space: nowrap;
+      font-size: .64rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: 4px 9px; border-radius: 999px; line-height: 1.3;
+    }
+    .risk-low { background: #E7EFE6; color: #35573F; }
+    .risk-watch { background: #F6EAD3; color: #7A5514; }
+    .risk-high { background: #F4DDD3; color: #8E3A18; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 58px 0 0; }
+    .hero-inner { max-width: 860px; }
+    .hero h1 {
+      font-family: var(--serif); font-weight: 500;
+      font-size: clamp(2.3rem, 4.6vw, 3.9rem); line-height: 1.05; letter-spacing: -.015em;
+      margin: 0 0 22px; text-wrap: balance;
+    }
+    .hero h1 em { font-style: italic; color: var(--terracotta); font-weight: 500; }
+    .hero-lede { max-width: 40em; margin: 0 0 26px; font-size: 1.06rem; line-height: 1.72; color: var(--muted); }
+    .hero-points { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .hero-points li {
+      font-size: .8rem; font-weight: 600; letter-spacing: .02em;
+      padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 999px;
+      color: var(--ink); background: rgba(255, 255, 255, .55);
+    }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 44px 0 0; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .stat { display: flex; flex-direction: column; gap: 5px; padding: 0 22px; border-left: 1px solid var(--line); }
+    .stat:first-child { border-left: 0; padding-left: 0; }
+    .stat-num { font-family: var(--serif); font-weight: 500; font-size: 1.8rem; line-height: 1.05; color: var(--ink); }
+    .stat-label { font-size: .7rem; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+
+    /* ---------- Calculator: toolbar ---------- */
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 22px; }
+    .privacy-note {
+      display: inline-flex; align-items: flex-start; gap: 8px; margin-left: auto;
+      font-size: .78rem; line-height: 1.5; color: var(--muted); max-width: 340px;
+    }
+    .privacy-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta); flex: none; margin-top: 5px; }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 24px; box-shadow: var(--shadow);
+    }
+
+    /* ---------- Step blocks ---------- */
+    .step { margin-top: 44px; }
+    .step:first-of-type { margin-top: 0; }
+    .step-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; margin-bottom: 16px; }
+    .step-num { margin: 0 0 6px; font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--terracotta); }
+    .step-head h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.45rem, 2.4vw, 1.8rem); line-height: 1.15; letter-spacing: -.01em; margin: 0; }
+    .step-head p { margin: 7px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.6; max-width: 64ch; }
+
+    /* ---------- Settings ---------- */
+    .settings-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 22px; }
+    .field label { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .field select, .field input[type="number"] {
+      width: 100%; height: 46px; border: 1px solid var(--line-strong); border-radius: 10px;
+      padding: 0 12px; font-size: .95rem; background: #fff; color: var(--ink);
+    }
+    .field select:focus, .field input[type="number"]:focus { outline: 2px solid var(--terracotta); outline-offset: 0; border-color: var(--terracotta); }
+    .field-hint { display: block; margin-top: 5px; font-size: .72rem; color: var(--muted); line-height: 1.45; }
+
+    .weights { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 18px; }
+    .weights-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 12px; }
+    .weights-head h4 { margin: 0; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .weights-head span { font-size: .76rem; color: var(--muted); }
+    .weights-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 20px; }
+    .weight-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: .82rem; font-weight: 600; }
+    .weight-top output { color: var(--terracotta-dark); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .weight input[type="range"] { width: 100%; margin: 5px 0 2px; accent-color: var(--terracotta); cursor: pointer; }
+    .weight-hint { display: block; font-size: .7rem; color: var(--muted); line-height: 1.4; }
+
+    /* ---------- Quote cards ---------- */
+    .quote-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .quote-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px;
+      box-shadow: 0 2px 4px rgba(31, 31, 31, .03), 0 14px 30px -24px rgba(31, 31, 31, .35);
+      display: flex; flex-direction: column; gap: 12px; min-width: 0;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .quote-card.is-lowest { border-color: var(--terracotta); box-shadow: 0 0 0 1px var(--terracotta), 0 16px 34px -26px rgba(181, 82, 43, .55); }
+    .quote-card.is-top .qc-letter { background: var(--terracotta); color: #FAF8F4; }
+    .quote-card.is-lowest .qc-grand strong { color: var(--terracotta-dark); }
+
+    .qc-head { display: flex; align-items: center; gap: 10px; }
+    .qc-letter {
+      width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--ink); color: var(--cream);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-size: .95rem; font-weight: 600;
+    }
+    .q-name {
+      flex: 1 1 auto; min-width: 0; height: 40px; padding: 0 4px;
+      border: 1px solid transparent; border-bottom-color: var(--line-strong); background: transparent;
+      font-family: var(--serif); font-size: 1.12rem; font-weight: 500; color: var(--ink);
+      border-radius: 6px 6px 0 0;
+    }
+    .q-name:hover { border-color: var(--line); }
+    .q-name:focus { outline: 2px solid var(--terracotta); outline-offset: 0; background: #fff; }
+    .qc-remove {
+      flex: none; background: none; border: none; padding: 6px 4px; border-radius: 6px;
+      font-size: .74rem; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+    }
+    .qc-remove:hover { color: var(--terracotta-dark); }
+
+    .items { display: flex; flex-direction: column; gap: 8px; }
+    .item-row { display: grid; grid-template-columns: minmax(0, 1fr) 118px 26px; gap: 6px; align-items: center; }
+    .item-desc {
+      width: 100%; min-width: 0; height: 38px; padding: 0 10px;
+      border: 1px solid var(--line); border-radius: 8px; background: #FCFBF8;
+      font-size: .84rem; color: var(--ink);
+    }
+    .item-desc::placeholder { color: #9A958C; }
+    .item-desc:focus { outline: 2px solid var(--terracotta); outline-offset: -1px; border-color: var(--terracotta); background: #fff; }
+    .amt-box {
+      display: flex; align-items: center; gap: 3px; height: 38px; padding: 0 8px;
+      border: 1px solid var(--line); border-radius: 8px; background: #FCFBF8; min-width: 0;
+    }
+    .amt-box:focus-within { outline: 2px solid var(--terracotta); outline-offset: -1px; border-color: var(--terracotta); background: #fff; }
+    .cur-sym { flex: none; font-size: .78rem; color: var(--muted); }
+    .item-amt {
+      width: 100%; min-width: 0; height: 100%; padding: 0; border: none; background: transparent;
+      font-size: .86rem; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink);
+      -moz-appearance: textfield; appearance: textfield;
+    }
+    .item-amt::-webkit-outer-spin-button, .item-amt::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .item-amt:focus { outline: none; }
+    .row-x {
+      width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-size: 1.05rem; line-height: 1; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .row-x:hover { color: var(--terracotta-dark); border-color: var(--line-strong); background: #fff; }
+    .row-x-spacer { width: 26px; height: 26px; }
+
+    .add-row {
+      align-self: flex-start; background: none; border: none; padding: 3px 0; border-radius: 4px;
+      color: var(--terracotta); font-size: .82rem; font-weight: 600; cursor: pointer;
+    }
+    .add-row:hover:not(:disabled) { color: var(--terracotta-dark); text-decoration: underline; text-underline-offset: 3px; }
+    .add-row:disabled { color: var(--muted); cursor: not-allowed; }
+
+    .qc-totals { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 5px; font-size: .84rem; }
+    .qc-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: var(--muted); }
+    .qc-line > span:last-child { color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .qc-grand { border-top: 1px dashed var(--line-strong); margin-top: 4px; padding-top: 9px; color: var(--ink); font-weight: 600; font-size: .92rem; }
+    .qc-grand strong { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; letter-spacing: -.01em; }
+    .qc-scoreline { font-size: .78rem; }
+    .qc-scoreline strong { color: var(--terracotta-dark); font-size: .86rem; font-variant-numeric: tabular-nums; }
+    .data-pct { font-size: .76em; color: var(--muted); font-weight: 400; }
+
+    .qc-rates { border-top: 1px solid var(--line); padding-top: 12px; }
+    .qc-rates-title { margin: 0 0 8px; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .qc-rates-title span { font-weight: 400; letter-spacing: 0; text-transform: none; }
+    .rate-row { display: grid; grid-template-columns: 98px minmax(0, 1fr) 26px; gap: 10px; align-items: center; margin-bottom: 4px; font-size: .8rem; }
+    .rate-row input[type="range"] { width: 100%; margin: 0; accent-color: var(--terracotta); cursor: pointer; }
+    .rate-val { text-align: right; font-weight: 700; font-size: .8rem; font-variant-numeric: tabular-nums; }
+    .rate-note { margin: 6px 0 0; font-size: .72rem; color: var(--muted); line-height: 1.45; }
+
+    /* ---------- Results ---------- */
+    .results-wrap { margin-top: 44px; }
+    .verdict {
+      position: relative; overflow: hidden; background: #fff; border: 1px solid var(--line);
+      border-radius: 20px; padding: 28px 30px; box-shadow: var(--shadow);
+    }
+    .verdict::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--terracotta); }
+    .verdict .eyebrow { margin-bottom: 12px; }
+    .verdict-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+    .verdict-name {
+      font-family: var(--serif); font-weight: 500; font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.1; letter-spacing: -.01em; margin: 0; overflow-wrap: anywhere;
+    }
+    .verdict-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .verdict-score { font-family: var(--serif); color: var(--terracotta-dark); white-space: nowrap; line-height: 1; }
+    .verdict-score strong { font-size: 2.6rem; font-weight: 600; }
+    .verdict-score span { font-family: var(--sans); font-size: .9rem; color: var(--muted); margin-left: 4px; }
+    .verdict-sub { margin: 12px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.6; max-width: 62ch; }
+    .verdict-stats {
+      list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+      margin: 22px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line);
+    }
+    .verdict-stats li { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .verdict-stats span { font-size: .66rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .verdict-stats strong { font-size: 1.02rem; font-variant-numeric: tabular-nums; line-height: 1.35; }
+    .verdict-note { margin: 12px 0 0; font-size: .82rem; color: var(--muted); line-height: 1.55; }
+    .verdict-warn {
+      margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: #FAF0EA;
+      border: 1px solid #EBC9B8; color: #7A3316; font-size: .86rem; line-height: 1.55;
+    }
+    .verdict-empty { font-size: clamp(1.5rem, 2.6vw, 2rem); color: var(--ink); }
+
+    .block {
+      margin-top: 20px; background: #fff; border: 1px solid var(--line); border-radius: 18px;
+      padding: 22px 24px; box-shadow: 0 2px 4px rgba(31, 31, 31, .03), 0 14px 30px -26px rgba(31, 31, 31, .35);
+    }
+    .block-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; margin: 0 0 14px; }
+    .block-title h4 { font-family: var(--serif); font-weight: 500; font-size: 1.3rem; margin: 0; line-height: 1.2; }
+    .block-title span { font-size: .76rem; color: var(--muted); }
+
+    .bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+    .bar-row { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; }
+    .bar-rank { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; color: var(--muted); padding-top: 1px; white-space: nowrap; }
+    .bar-row.is-top .bar-rank { color: var(--terracotta); }
+    .bar-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin-bottom: 6px; }
+    .bar-name { font-weight: 600; font-size: .94rem; margin-right: 2px; overflow-wrap: anywhere; }
+    .bar-score { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 700; font-size: .95rem; white-space: nowrap; }
+    .bar-score small { font-weight: 500; color: var(--muted); font-size: .74rem; margin-left: 2px; }
+    .bar-track { height: 8px; border-radius: 999px; background: var(--cream-2); overflow: hidden; }
+    .bar-fill { display: block; height: 100%; border-radius: inherit; background: var(--line-strong); transition: width .25s ease; }
+    .bar-row.is-top .bar-fill { background: var(--terracotta); }
+    .bar-meta { margin-top: 5px; font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.5; }
+
+    .scroll-hint { display: none; margin: 0 0 8px; font-size: .74rem; color: var(--muted); }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+
+    .cmp-table { width: 100%; min-width: 660px; border-collapse: collapse; font-size: .88rem; }
+    .cmp-table th, .cmp-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .cmp-table thead th { vertical-align: bottom; border-bottom: 2px solid var(--ink); padding-bottom: 12px; white-space: normal; line-height: 1.3; }
+    .cmp-table thead th.cmp-crit, .cmp-table tbody th { text-align: left; }
+    .cmp-table thead th.cmp-crit { font-family: var(--sans); font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-bottom: 12px; }
+    .cmp-crit { width: 30%; }
+    .cmp-table tbody th { font-weight: 400; color: var(--muted); white-space: normal; font-size: .83rem; line-height: 1.4; }
+    .cmp-table tbody tr:last-child th, .cmp-table tbody tr:last-child td { border-bottom: 0; }
+    .cmp-name { display: block; max-width: 160px; margin-left: auto; font-family: var(--serif); font-weight: 600; font-size: .95rem; color: var(--ink); overflow-wrap: anywhere; }
+    .cmp-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; margin-top: 6px; }
+    .cmp-table .col-lowest { background: var(--soft); }
+    .cmp-table thead .col-top { box-shadow: inset 0 3px 0 var(--terracotta); }
+    .cmp-table tbody td.col-top { font-weight: 600; }
+    .cmp-table tbody td.col-lowest .is-low-label { color: var(--terracotta-dark); font-weight: 700; }
+    .row-total th, .row-total td { border-top: 1px solid var(--line-strong); }
+    .row-total td strong { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; }
+    .row-score th, .row-score td { border-top: 1px solid var(--line-strong); }
+    .score-cell { display: inline-flex; align-items: center; gap: 8px; }
+    .score-cell strong { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--terracotta-dark); }
+    .score-bar { display: inline-block; width: 44px; height: 5px; border-radius: 999px; background: var(--cream-2); overflow: hidden; }
+    .score-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--terracotta); }
+
+    .inline-cta {
+      margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 22px;
+      padding: 16px 20px; border: 1px dashed var(--line-strong); border-radius: 16px; background: rgba(255, 255, 255, .5);
+    }
+    .inline-cta p { margin: 0; font-size: .86rem; color: var(--muted); line-height: 1.55; }
+    .inline-cta p strong { display: block; color: var(--ink); font-size: .92rem; }
+
+    /* ---------- Red flags ---------- */
+    .flag-table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: .84rem; }
+    .flag-table th, .flag-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); }
+    .flag-table tbody tr:last-child th, .flag-table tbody tr:last-child td { border-bottom: 0; }
+    .flag-table thead th { vertical-align: bottom; text-align: center; border-bottom: 2px solid var(--ink); padding-bottom: 12px; }
+    .flag-table thead th.flag-headcrit {
+      text-align: left; width: 44%; font-family: var(--sans); font-size: .68rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+    }
+    .flag-name { display: block; font-family: var(--serif); font-weight: 600; font-size: .94rem; line-height: 1.25; margin-bottom: 4px; overflow-wrap: anywhere; }
+    .flag-meta { display: block; margin-bottom: 6px; }
+    .flag-count { font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .flag-table tbody th { text-align: left; font-weight: 400; line-height: 1.5; color: var(--ink); }
+    .flag-num { display: inline-block; width: 20px; font-family: var(--serif); font-weight: 600; color: var(--terracotta); }
+    .flag-cell { text-align: center; vertical-align: middle; }
+    .flag-label { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 10px; cursor: pointer; }
+    .flag-label:hover { background: var(--cream-2); }
+    .flag-check { width: 20px; height: 20px; margin: 0; accent-color: var(--terracotta); cursor: pointer; }
+    .flag-legend { margin: 12px 0 0; font-size: .76rem; color: var(--muted); line-height: 1.6; }
+
+    /* ---------- CTA band ---------- */
+    .cta-wrap { padding: 0 0 76px; }
+    .cta-band {
+      position: relative; overflow: hidden; background: var(--ink); color: var(--cream);
+      border-radius: 24px; padding: 46px 48px;
+      display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 40px; align-items: center;
+    }
+    .cta-band::after {
+      content: ""; position: absolute; right: -90px; top: -90px; width: 280px; height: 280px;
+      border-radius: 50%; border: 1px solid rgba(250, 248, 244, .14); pointer-events: none;
+    }
+    .cta-band .eyebrow { color: #E3A789; }
+    .cta-band h2 {
+      font-family: var(--serif); font-weight: 500; font-size: clamp(1.85rem, 3vw, 2.6rem);
+      line-height: 1.12; letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance;
+    }
+    .cta-band h2 em { color: #E3A789; font-style: italic; }
+    .cta-copy p { margin: 0 0 22px; color: rgba(250, 248, 244, .78); font-size: .95rem; line-height: 1.7; max-width: 46ch; }
+    .cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .cta-note { margin: 0; font-size: .76rem; color: rgba(250, 248, 244, .6); line-height: 1.55; }
+    .cta-list {
+      list-style: none; margin: 0; padding: 0 0 0 34px; border-left: 1px solid rgba(250, 248, 244, .16);
+      display: grid; gap: 11px;
+    }
+    .cta-list li { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; line-height: 1.5; color: rgba(250, 248, 244, .92); }
+    .cta-list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #E3A789; flex: none; margin-top: 8px; }
+    .cta-list strong { color: #FFFFFF; font-weight: 600; }
+
+    /* ---------- How it works ---------- */
+    .how { background: var(--cream-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .how-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .how-step { font-family: var(--serif); font-size: 1.6rem; color: var(--terracotta); line-height: 1; margin-bottom: 12px; }
+    .how-card h3 { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; line-height: 1.25; margin: 0 0 8px; }
+    .how-card p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.65; }
+    .formula-panel {
+      margin-top: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px;
+    }
+    .formula-item h4 { margin: 0 0 4px; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--terracotta); }
+    .formula-item p { margin: 0; font-size: .86rem; color: var(--muted); line-height: 1.6; }
+    .formula-item code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8rem;
+      background: var(--cream-2); color: var(--ink); padding: 1px 6px; border-radius: 5px; white-space: nowrap;
+    }
+
+    /* ---------- FAQ ---------- */
+    .faq-list { max-width: 820px; border-top: 1px solid var(--line); }
+    .faq-list details { border-bottom: 1px solid var(--line); }
+    .faq-list summary {
+      list-style: none; cursor: pointer; padding: 18px 34px 18px 0; position: relative;
+      font-family: var(--serif); font-weight: 500; font-size: 1.12rem; line-height: 1.35;
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after {
+      content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      font-family: var(--sans); font-weight: 400; font-size: 1.35rem; color: var(--terracotta); line-height: 1;
+    }
+    .faq-list details[open] summary::after { content: "–"; }
+    .faq-list details p { margin: 0 0 20px; padding-right: 24px; color: var(--muted); font-size: .92rem; line-height: 1.72; }
+
+    /* ---------- Footer ---------- */
+    .site-footer { background: var(--cream); border-top: 1px solid var(--line); padding: 32px 0; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; }
+    .footer-brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--serif); font-weight: 600; font-size: .88rem; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .footer-brand em { color: var(--terracotta); font-style: italic; font-weight: 500; letter-spacing: 0; }
+    .footer-brand img { width: 32px; height: 32px; border-radius: 50%; }
+    .footer-copy, .footer-meta { margin: 0; font-size: .78rem; color: var(--muted); line-height: 1.6; }
+    .footer-copy a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+    .footer-copy a:hover { color: var(--terracotta); border-color: var(--terracotta); }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; z-index: 90; max-width: min(92vw, 480px);
+      transform: translate(-50%, 14px); opacity: 0; visibility: hidden;
+      background: var(--ink); color: var(--cream); padding: 12px 20px; border-radius: 16px;
+      font-size: .82rem; line-height: 1.45; text-align: center;
+      box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .55);
+      transition: opacity .25s ease, transform .25s ease, visibility .25s;
+    }
+    .toast.is-show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .cta-band { grid-template-columns: 1fr; gap: 28px; padding: 36px 32px; }
+      .cta-list { padding: 24px 0 0; border-left: 0; border-top: 1px solid rgba(250, 248, 244, .16); }
+      .how-grid { grid-template-columns: 1fr; }
+      .weights-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 860px) {
+      .quote-grid { grid-template-columns: 1fr; }
+      .verdict-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+      .formula-panel { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .container { width: min(100% - 36px, var(--max)); }
+      .header-inner { min-height: 64px; gap: 10px; }
+      .brand { gap: 9px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .brand-name { font-size: .84rem; letter-spacing: .08em; }
+      .site-nav { gap: 10px; }
+      .site-nav > a:not(.nav-cta) { display: none; }
+      .site-nav > a.nav-cta { padding: 8px 12px; font-size: .66rem; }
+      .cta-long { display: none; }
+      .cta-short { display: inline; }
+      .hero { padding-top: 40px; }
+      .hero h1 { font-size: clamp(2.1rem, 9vw, 2.9rem); }
+      .hero-lede { font-size: 1rem; }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 34px; padding: 8px 0 16px; }
+      .stat { padding: 14px 0 4px; border-left: 0; }
+      .stat:nth-child(even) { padding-left: 18px; border-left: 1px solid var(--line); }
+      .stat-num { font-size: 1.5rem; }
+      .section { padding: 56px 0; }
+      .sec-head { margin-bottom: 26px; }
+      .toolbar { gap: 8px; }
+      .toolbar .btn { flex: 1 1 auto; }
+      .privacy-note { margin-left: 0; max-width: none; flex-basis: 100%; }
+      .panel { padding: 18px; }
+      .step { margin-top: 36px; }
+      .step-head .btn { width: 100%; }
+      .settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 14px; }
+      .field-currency { grid-column: 1 / -1; }
+      .weights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+      .quote-card { padding: 16px; }
+      .q-name { font-size: 1.02rem; }
+      .item-row { grid-template-columns: minmax(0, 1fr) 108px 34px; gap: 5px; }
+      .row-x { width: 34px; height: 34px; font-size: 1.15rem; }
+      .row-x-spacer { width: 34px; }
+      .qc-remove { display: inline-flex; align-items: center; min-height: 34px; padding: 0 6px; }
+      .add-row { display: inline-flex; align-items: center; min-height: 34px; padding: 0; }
+      .rate-row { grid-template-columns: 88px minmax(0, 1fr) 24px; gap: 8px; }
+      .verdict { padding: 22px 20px 22px 24px; }
+      .verdict-score strong { font-size: 2.1rem; }
+      .block { padding: 18px 16px; }
+      .scroll-hint { display: block; }
+      .flag-table { min-width: 600px; table-layout: fixed; }
+      .flag-table thead th.flag-headcrit { width: 35%; }
+      .flag-table th, .flag-table td { padding-left: 4px; padding-right: 4px; }
+      .flag-name { font-size: .84rem; }
+      .inline-cta { flex-direction: column; align-items: flex-start; }
+      .cta-wrap { padding-bottom: 56px; }
+      .cta-band { padding: 28px 22px; border-radius: 20px; }
+      .cta-actions .btn { width: 100%; }
+      .faq-list summary { font-size: 1.02rem; padding: 15px 30px 15px 0; }
+      .faq-list details p { padding-right: 4px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+
+    @media (max-width: 420px) {
+      .item-row { grid-template-columns: minmax(0, 1fr) 100px 34px; }
+      .rate-row { grid-template-columns: 84px minmax(0, 1fr) 22px; gap: 6px; }
+      .rate-row label { font-size: .76rem; }
+      .verdict-stats strong { font-size: .94rem; }
+      .bar-row { grid-template-columns: 30px minmax(0, 1fr); gap: 6px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="Hanji &amp; Hearth — portfolio home">
+        <img class="brand-mark" src="assets/img/brand/icon-144.jpg" width="40" height="40" alt="">
+        <span class="brand-name">Hanji <em>&amp;</em> Hearth</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../">Portfolio</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="https://payhip.com/b/9bZu3" target="_blank" rel="noopener"><span class="cta-long">Full workbook</span><span class="cta-short">Workbook</span> <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-inner">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Free tool · No sign-up · Nothing uploaded</p>
+          <h1 id="hero-title">Compare four contractor quotes, <em>side by side</em>.</h1>
+          <p class="hero-lede">A free online quote comparison calculator for home renovations. Enter each bid line by line, weigh what actually matters to you, and see the lowest price highlighted next to a weighted score — plus eight red flags to clear before you sign.</p>
+          <ul class="hero-points" aria-label="What the calculator does">
+            <li>Up to 4 bids</li>
+            <li>5 weighted criteria</li>
+            <li>8-point red-flag check</li>
+            <li>CSV export</li>
+          </ul>
+        </div>
+        <div class="hero-stats" role="list" aria-label="Calculator at a glance">
+          <div class="stat" role="listitem"><span class="stat-num">4</span><span class="stat-label">Contractors compared at once</span></div>
+          <div class="stat" role="listitem"><span class="stat-num">5</span><span class="stat-label">Weighted criteria, incl. automatic price score</span></div>
+          <div class="stat" role="listitem"><span class="stat-num">8</span><span class="stat-label">Red flags to check on every bid</span></div>
+          <div class="stat" role="listitem"><span class="stat-num">$0</span><span class="stat-label">Free, private, runs in your browser</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" class="section" aria-labelledby="calc-title">
+      <div class="container">
+        <header class="sec-head">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>The free calculator</p>
+          <h2 id="calc-title">Your quotes, scored as you type</h2>
+          <p>Everything recalculates instantly. Nothing is saved, sent or uploaded — every number stays in this browser tab, so you can compare real bids with confidence.</p>
+        </header>
+
+        <div class="toolbar" role="group" aria-label="Sample data and export">
+          <button type="button" class="btn btn-primary btn-sm" id="btnSample">Load sample data</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnReset">Reset</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCopy">Copy summary</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCsv">Download CSV</button>
+          <span class="privacy-note"><span class="privacy-dot" aria-hidden="true"></span>Private by design: every calculation runs on this device. Nothing is sent to a server.</span>
+        </div>
+
+        <!-- Step 1 — settings -->
+        <div class="step" id="step-settings">
+          <div class="step-head">
+            <div>
+              <p class="step-num">Step 01 · Settings</p>
+              <h3>Weights, reserve and tax</h3>
+              <p>Choose how much each criterion matters to you, then add a contingency reserve and tax rate to every bid in the same way.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="settings-grid">
+              <div class="field field-currency">
+                <label for="currency">Currency (display only)</label>
+                <select id="currency" aria-describedby="currencyHint">
+                  <option value="USD">$ — US Dollar (USD)</option>
+                  <option value="CAD">CA$ — Canadian Dollar (CAD)</option>
+                  <option value="EUR">€ — Euro (EUR)</option>
+                  <option value="GBP">£ — British Pound (GBP)</option>
+                  <option value="AUD">A$ — Australian Dollar (AUD)</option>
+                  <option value="KRW">₩ — Korean Won (KRW)</option>
+                </select>
+                <span class="field-hint" id="currencyHint">No exchange-rate conversion — amounts are shown in the currency you pick.</span>
+              </div>
+              <div class="field">
+                <label for="contingency">Contingency (%)</label>
+                <input id="contingency" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="5">
+                <span class="field-hint">Added to every subtotal — a buffer for surprises.</span>
+              </div>
+              <div class="field">
+                <label for="tax">Tax (%)</label>
+                <input id="tax" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="0">
+                <span class="field-hint">Applied to the line-item subtotal. Enter 0 to switch off.</span>
+              </div>
+            </div>
+
+            <div class="weights">
+              <div class="weights-head">
+                <h4>Criteria weights</h4>
+                <span id="weightTotal" aria-live="polite">Weights are normalised to 100% automatically</span>
+              </div>
+              <div class="weights-grid">
+                <div class="weight">
+                  <div class="weight-top"><label for="w-price">Price</label><output for="w-price" data-wnorm="price">30%</output></div>
+                  <input id="w-price" type="range" min="0" max="100" step="5" value="30" data-weight="price" aria-label="Price weight">
+                  <span class="weight-hint">Automatic from the totals</span>
+                </div>
+                <div class="weight">
+                  <div class="weight-top"><label for="w-timeline">Timeline</label><output for="w-timeline" data-wnorm="timeline">20%</output></div>
+                  <input id="w-timeline" type="range" min="0" max="100" step="5" value="20" data-weight="timeline" aria-label="Timeline weight">
+                  <span class="weight-hint">Start and finish speed</span>
+                </div>
+                <div class="weight">
+                  <div class="weight-top"><label for="w-reviews">Reviews</label><output for="w-reviews" data-wnorm="reviews">20%</output></div>
+                  <input id="w-reviews" type="range" min="0" max="100" step="5" value="20" data-weight="reviews" aria-label="Reviews weight">
+                  <span class="weight-hint">Past client feedback</span>
+                </div>
+                <div class="weight">
+                  <div class="weight-top"><label for="w-warranty">Warranty</label><output for="w-warranty" data-wnorm="warranty">15%</output></div>
+                  <input id="w-warranty" type="range" min="0" max="100" step="5" value="15" data-weight="warranty" aria-label="Warranty weight">
+                  <span class="weight-hint">Workmanship guarantee</span>
+                </div>
+                <div class="weight">
+                  <div class="weight-top"><label for="w-communication">Communication</label><output for="w-communication" data-wnorm="communication">15%</output></div>
+                  <input id="w-communication" type="range" min="0" max="100" step="5" value="15" data-weight="communication" aria-label="Communication weight">
+                  <span class="weight-hint">Responsiveness and clarity</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 — quotes -->
+        <div class="step" id="step-quotes">
+          <div class="step-head">
+            <div>
+              <p class="step-num">Step 02 · Quotes</p>
+              <h3>Enter each contractor's bid</h3>
+              <p id="contractorCount" aria-live="polite">2 of 4 contractors</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="addContractor">＋ Add contractor</button>
+          </div>
+          <div class="quote-grid" id="quoteGrid"></div>
+        </div>
+
+        <!-- Step 3 — results -->
+        <div class="step results-wrap" id="step-results">
+          <div class="step-head">
+            <div>
+              <p class="step-num">Step 03 · Results</p>
+              <h3>Which bid wins — and why</h3>
+              <p>The lowest total is highlighted automatically. The recommended contractor is the one with the highest weighted score using the weights you set above.</p>
+            </div>
+          </div>
+
+          <div class="verdict" id="verdict" aria-live="polite"></div>
+
+          <div class="block">
+            <div class="block-title">
+              <h4>Weighted scoreboard</h4>
+              <span>1–10 scale · sorted by weighted score</span>
+            </div>
+            <ol class="bars" id="bars"></ol>
+          </div>
+
+          <div class="block">
+            <div class="block-title">
+              <h4>Side-by-side comparison</h4>
+              <span>Lowest total highlighted</span>
+            </div>
+            <p class="scroll-hint">Swipe the table sideways to see every contractor →</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Quote comparison table">
+              <table class="cmp-table" id="compareTable"></table>
+            </div>
+          </div>
+
+          <div class="inline-cta">
+            <p><strong>Going further than four bids?</strong>The full workbook adds 20 red flags, a 6-stage payment schedule and 16 line items per contractor — in one 7-tab spreadsheet.</p>
+            <a class="btn btn-ghost btn-sm" href="https://payhip.com/b/9bZu3" target="_blank" rel="noopener">Full 7-tab workbook · $11.99 <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="block" id="flagsBlock">
+            <div class="block-title">
+              <h4>Red-flag checklist</h4>
+              <span>8 quick checks per contractor · from the 20-point checklist in the workbook</span>
+            </div>
+            <p class="scroll-hint">Swipe the checklist sideways to see every contractor →</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Red-flag checklist table">
+              <table class="flag-table" id="flagTable"></table>
+            </div>
+            <p class="flag-legend">Tick anything that applies to a bid. Flags do not change the weighted score — they tell you what to clear in writing before you sign. <strong>0 flags</strong> = Low risk · <strong>1–2</strong> = Watch · <strong>3 or more</strong> = High risk.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conversion band -->
+    <section class="cta-wrap" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-copy">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Full version · $11.99 · Instant download</p>
+            <h2 id="cta-title">Need the full 7-tab Excel &amp; Google Sheets workbook?</h2>
+            <p>This free calculator handles the essentials: four bids, five weighted criteria and eight red flags. The Contractor Quote Comparison Matrix is the complete system for a whole renovation — from the first quote to the final payment.</p>
+            <div class="cta-actions">
+              <a class="btn btn-cream" href="https://payhip.com/b/9bZu3" target="_blank" rel="noopener">Get the workbook on Payhip — $11.99 <span aria-hidden="true">↗</span></a>
+              <p class="cta-note">One-time purchase · Works in Microsoft Excel 2016+ / 365 and Google Sheets · Zero macros, no add-ins.</p>
+            </div>
+          </div>
+          <ul class="cta-list">
+            <li><span><strong>4 contractors × 16 line items</strong> per quote — itemised labour, materials and other costs.</span></li>
+            <li><span><strong>8 weighted criteria</strong> with the price score converted automatically.</span></li>
+            <li><span><strong>6-stage payment schedule</strong> with a deposit-over-30% warning.</span></li>
+            <li><span><strong>20-point red-flag checklist</strong>, scored per contractor with a risk level.</span></li>
+            <li><span><strong>288 working formulas</strong>, tested with zero recalculation errors.</span></li>
+            <li><span><strong>Sample project + blank workbook</strong> — 2 XLSX files ready to edit.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section how" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <header class="sec-head">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>How it works</p>
+          <h2 id="how-title">From four PDF quotes to one clear decision</h2>
+          <p>Three short steps, the same logic used by the paid workbook — no spreadsheet formulas to build or break.</p>
+        </header>
+        <div class="how-grid">
+          <article class="how-card">
+            <div class="how-step" aria-hidden="true">01</div>
+            <h3>Enter each bid as line items</h3>
+            <p>Type the amounts from each contractor's quote. Add or remove rows to match how they itemise. A contingency reserve and tax rate are applied to every bid the same way, so the totals stay comparable.</p>
+          </article>
+          <article class="how-card">
+            <div class="how-step" aria-hidden="true">02</div>
+            <h3>Weigh what matters to you</h3>
+            <p>Is a fast finish worth more than the lowest price? Move the five weight sliders. Rate each contractor from 1 to 10 on timeline, reviews, warranty and communication — price is scored for you from the totals.</p>
+          </article>
+          <article class="how-card">
+            <div class="how-step" aria-hidden="true">03</div>
+            <h3>Read the ranking, then check the flags</h3>
+            <p>The top weighted score is recommended and the lowest total is highlighted. Work through the 8 red flags for each bid to see what to clarify in writing before signing. Copy the summary or download a CSV for your records.</p>
+          </article>
+        </div>
+        <div class="formula-panel">
+          <div class="formula-item">
+            <h4>Price score — automatic</h4>
+            <p><code>lowest total ÷ this total × 10</code> — the lowest bid gets 10; a bid twice as expensive scores 5.</p>
+          </div>
+          <div class="formula-item">
+            <h4>Weighted score</h4>
+            <p><code>Σ (criterion score × weight) ÷ Σ weights</code> — your weights are scaled to 100% automatically, so any slider setting works.</p>
+          </div>
+          <div class="formula-item">
+            <h4>Totals — same rules for every bid</h4>
+            <p><code>subtotal + contingency + tax</code> — contingency and tax are both calculated on the line-item subtotal.</p>
+          </div>
+          <div class="formula-item">
+            <h4>Privacy</h4>
+            <p>No account, no cookies for tracking, no uploads. Close the tab and the data is gone — export a CSV first if you want to keep it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="sec-head">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Questions</p>
+          <h2 id="faq-title">Quote comparison calculator FAQ</h2>
+        </header>
+        <div class="faq-list">
+          <details>
+            <summary>How is the price score calculated?</summary>
+            <p>The lowest total gets a price score of 10. Every other bid is scored in proportion: lowest total ÷ that contractor's total × 10. A bid that is twice the lowest price scores 5. Change any amount and the price scores update immediately.</p>
+          </details>
+          <details>
+            <summary>How is the weighted score worked out?</summary>
+            <p>Each of the five criteria gets a 1–10 score. The weighted score is the sum of each criterion score multiplied by its weight, divided by the total weight — so the weights are normalised to 100% automatically. The highest weighted score is ranked number one, and ties go to the lower total.</p>
+          </details>
+          <details>
+            <summary>Are contingency and tax handled the same way for every contractor?</summary>
+            <p>Yes. The contingency reserve and tax rate you set are applied to every line-item subtotal in the same way, so the comparison stays fair. Enter 0% to switch either one off. Tax is calculated on the subtotal and contingency is added on top.</p>
+          </details>
+          <details>
+            <summary>Is this calculator really free?</summary>
+            <p>Yes. Every calculation runs in your browser. There is no sign-up, no paywall and no upload — your numbers never leave the page and are not stored anywhere. The paid workbook is there only if you want the full 7-tab spreadsheet with 20 red flags and a payment schedule.</p>
+          </details>
+          <details>
+            <summary>What does the paid workbook include that the free calculator does not?</summary>
+            <p>The Contractor Quote Comparison Matrix ($11.99) adds 7 connected tabs, 4 contractors × 16 line items, 8 weighted criteria with automatic price conversion, a 6-stage payment schedule with a deposit-over-30% warning, a 20-point red-flag checklist per contractor, and both a sample project and a blank workbook for Excel and Google Sheets.</p>
+          </details>
+          <details>
+            <summary>Does it work on a phone or tablet?</summary>
+            <p>Yes — the calculator is built for phones, tablets and desktops. The comparison tables scroll sideways on small screens, and everything keeps working after the page has loaded because no server is involved.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/img/brand/icon-96.jpg" width="32" height="32" alt="">
+        <span>Hanji <em>&amp;</em> Hearth</span>
+      </div>
+      <p class="footer-copy">&copy; 2026 Hanji &amp; Hearth · Free contractor quote comparison calculator · <a href="../">Back to the portfolio</a></p>
+      <p class="footer-meta">No account · No upload · Vanilla HTML, CSS &amp; JavaScript — zero external libraries</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ------------------------------------------------------------------
+       Constants
+       ------------------------------------------------------------------ */
+    var WEIGHT_KEYS = ['price', 'timeline', 'reviews', 'warranty', 'communication'];
+    var RATING_KEYS = ['timeline', 'reviews', 'warranty', 'communication'];
+    var CRITERIA = {
+      price: { label: 'Price' },
+      timeline: { label: 'Timeline' },
+      reviews: { label: 'Reviews' },
+      warranty: { label: 'Warranty' },
+      communication: { label: 'Communication' }
+    };
+    var DEFAULT_WEIGHTS = { price: 30, timeline: 20, reviews: 20, warranty: 15, communication: 15 };
+    var DEFAULT_RATINGS = { timeline: 5, reviews: 5, warranty: 5, communication: 5 };
+    var DEFAULT_ITEMS = [
+      'Labour & installation',
+      'Materials & supplies',
+      'Permits & inspections',
+      'Equipment & rental',
+      'Cleanup & disposal',
+      'Other / allowances'
+    ];
+    var DEFAULT_CONTINGENCY = 5;
+    var DEFAULT_TAX = 0;
+    var MAX_CONTRACTORS = 4;
+    var MIN_ROWS = 1;
+    var MAX_ROWS = 12;
+    var LETTERS = 'ABCD';
+    var LIVE_URL = 'https://silkmini9012-bit.github.io/hanji-and-hearth-portfolio/quote-calculator/';
+    var PAYHIP_URL = 'https://payhip.com/b/9bZu3';
+
+    var FLAGS = [
+      'No itemised written quote — only a lump sum or a verbal estimate.',
+      'Upfront deposit, or a deposit above 30% of the total price.',
+      'No licence, insurance or business registration number shown.',
+      'Payment schedule has no inspection or sign-off step.',
+      'Scope leaves out key work (permits, disposal, finishing) without saying so.',
+      'Warranty or workmanship guarantee is not stated in writing.',
+      'Pressure to sign fast — "price valid today only" or quote expires within 7 days.',
+      'Suspiciously low price with vague materials, "allowances" or cash-only payment.'
+    ];
+
+    var CURRENCIES = {
+      USD: { locale: 'en-US', currency: 'USD', symbol: '$', decimals: 2 },
+      CAD: { locale: 'en-US', currency: 'CAD', symbol: 'CA$', decimals: 2 },
+      EUR: { locale: 'en-US', currency: 'EUR', symbol: '€', decimals: 2 },
+      GBP: { locale: 'en-US', currency: 'GBP', symbol: '£', decimals: 2 },
+      AUD: { locale: 'en-US', currency: 'AUD', symbol: 'A$', decimals: 2 },
+      KRW: { locale: 'ko-KR', currency: 'KRW', symbol: '₩', decimals: 0 }
+    };
+
+    var SAMPLE = {
+      currency: 'USD',
+      contingency: 5,
+      tax: 8,
+      weights: { price: 30, timeline: 20, reviews: 20, warranty: 15, communication: 15 },
+      contractors: [
+        {
+          name: 'Harbourline Builders',
+          items: [14800, 9650, 850, 1200, 700, 2400],
+          ratings: { timeline: 8, reviews: 9, warranty: 8, communication: 9 },
+          flags: [false, false, false, false, false, false, true, false]
+        },
+        {
+          name: 'Maple & Stone Renovations',
+          items: [13200, 8900, 650, 900, 550, 1800],
+          ratings: { timeline: 7, reviews: 8, warranty: 7, communication: 8 },
+          flags: [false, true, false, false, false, false, false, true]
+        },
+        {
+          name: 'Cedar Peak Contracting',
+          items: [16500, 10400, 900, 1300, 800, 3100],
+          ratings: { timeline: 9, reviews: 7, warranty: 9, communication: 6 },
+          flags: [false, false, false, false, true, false, false, false]
+        },
+        {
+          name: 'Brightwater Interiors',
+          items: [11900, 7600, 600, 750, 450, 1500],
+          ratings: { timeline: 5, reviews: 6, warranty: 5, communication: 7 },
+          flags: [true, true, false, true, false, true, false, true]
+        }
+      ]
+    };
+
+    /* ------------------------------------------------------------------
+       State & helpers
+       ------------------------------------------------------------------ */
+    var seq = 0;
+    var state = null;
+    var toastTimer = null;
+
+    var quoteGrid, flagTable, verdictEl, barsEl, compareEl, addContractorBtn, contractorCountEl;
+    var currencySel, contingencyInput, taxInput, weightTotalEl, toastEl;
+
+    function newContractor(name) {
+      var flags = [];
+      for (var i = 0; i < FLAGS.length; i++) flags.push(false);
+      return {
+        id: 'c' + (++seq),
+        name: name,
+        items: DEFAULT_ITEMS.map(function (d) { return { desc: d, amt: '' }; }),
+        ratings: {
+          timeline: DEFAULT_RATINGS.timeline,
+          reviews: DEFAULT_RATINGS.reviews,
+          warranty: DEFAULT_RATINGS.warranty,
+          communication: DEFAULT_RATINGS.communication
+        },
+        flags: flags
+      };
+    }
+
+    function freshState() {
+      return {
+        currency: 'USD',
+        contingency: DEFAULT_CONTINGENCY,
+        tax: DEFAULT_TAX,
+        weights: {
+          price: DEFAULT_WEIGHTS.price,
+          timeline: DEFAULT_WEIGHTS.timeline,
+          reviews: DEFAULT_WEIGHTS.reviews,
+          warranty: DEFAULT_WEIGHTS.warranty,
+          communication: DEFAULT_WEIGHTS.communication
+        },
+        contractors: [newContractor('Contractor A'), newContractor('Contractor B')]
+      };
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+      });
+    }
+
+    function toNum(v) {
+      var n = parseFloat(v);
+      return (isFinite(n) && n > 0) ? n : 0;
+    }
+
+    function toPercent(v) {
+      var n = parseFloat(v);
+      if (!isFinite(n) || n < 0) return 0;
+      return Math.min(100, n);
+    }
+
+    function clampScore(v) {
+      var n = Math.round(Number(v));
+      if (!isFinite(n)) return 5;
+      return Math.max(1, Math.min(10, n));
+    }
+
+    function clampWeight(v) {
+      var n = Number(v);
+      if (!isFinite(n) || n < 0) return 0;
+      return Math.min(100, n);
+    }
+
+    function trimNum(n) {
+      var r = Math.round(n * 100) / 100;
+      return String(r);
+    }
+
+    function curInfo() {
+      return CURRENCIES[state && state.currency] || CURRENCIES.USD;
+    }
+
+    function curSymbol() { return curInfo().symbol; }
+
+    function money(n) {
+      if (!isFinite(n) || Math.abs(n) < 0.0001) n = 0;
+      var c = curInfo();
+      var showDecimals = false;
+      if (c.decimals > 0) {
+        var r2 = Math.round(n * 100) / 100;
+        showDecimals = Math.abs(r2 - Math.round(r2)) > 1e-9;
+      }
+      try {
+        return new Intl.NumberFormat(c.locale, {
+          style: 'currency', currency: c.currency,
+          minimumFractionDigits: showDecimals ? 2 : 0,
+          maximumFractionDigits: showDecimals ? 2 : c.decimals
+        }).format(n);
+      } catch (e) {
+        var sign = n < 0 ? '-' : '';
+        var abs = Math.abs(n);
+        var str = (c.decimals === 0 ? Math.round(abs).toLocaleString('en-US') : abs.toLocaleString('en-US', { maximumFractionDigits: 2 }));
+        return sign + c.symbol + str;
+      }
+    }
+
+    function signedMoney(d) {
+      if (Math.abs(d) < 0.004) d = 0;
+      return (d > 0 ? '+' : '') + money(d);
+    }
+
+    function signedPct(p) {
+      if (!isFinite(p)) return '—';
+      if (Math.abs(p) < 0.049) p = 0;
+      return (p > 0 ? '+' : '') + p.toFixed(1) + '%';
+    }
+
+    function riskLabel(count) {
+      if (count === 0) return 'Low risk';
+      if (count <= 2) return 'Watch';
+      return 'High risk';
+    }
+
+    function riskClass(count) {
+      if (count === 0) return 'low';
+      if (count <= 2) return 'watch';
+      return 'high';
+    }
+
+    function dateStamp() {
+      var d = new Date();
+      var m = String(d.getMonth() + 1);
+      var day = String(d.getDate());
+      if (m.length < 2) m = '0' + m;
+      if (day.length < 2) day = '0' + day;
+      return d.getFullYear() + '-' + m + '-' + day;
+    }
+
+    function padRight(s, n) {
+      s = String(s);
+      if (s.length >= n) return s.slice(0, Math.max(0, n - 1)) + ' ';
+      while (s.length < n) s += ' ';
+      return s;
+    }
+
+    /* ------------------------------------------------------------------
+       Calculation
+       ------------------------------------------------------------------ */
+    function compute() {
+      var w = {};
+      var sumW = 0;
+      WEIGHT_KEYS.forEach(function (k) {
+        var val = Number(state.weights[k]);
+        if (!isFinite(val) || val < 0) val = 0;
+        w[k] = val;
+        sumW += val;
+      });
+      var contP = toPercent(state.contingency) / 100;
+      var taxP = toPercent(state.tax) / 100;
+
+      var rows = state.contractors.map(function (c, idx) {
+        var subtotal = 0;
+        c.items.forEach(function (it) { subtotal += toNum(it.amt); });
+        var contingency = subtotal * contP;
+        var tax = subtotal * taxP;
+        var total = subtotal + contingency + tax;
+        var flagCount = 0;
+        c.flags.forEach(function (f) { if (f) flagCount++; });
+        return {
+          c: c, letter: LETTERS.charAt(idx), subtotal: subtotal, contingency: contingency,
+          tax: tax, total: total, flagCount: flagCount
+        };
+      });
+
+      var priced = rows.filter(function (r) { return r.total > 0.004; });
+      var lowest = priced.length ? Math.min.apply(null, priced.map(function (r) { return r.total; })) : null;
+      var avg = priced.length ? priced.reduce(function (s, r) { return s + r.total; }, 0) / priced.length : null;
+
+      rows.forEach(function (r) {
+        r.priced = r.total > 0.004;
+        r.isLowest = r.priced && lowest !== null && Math.abs(r.total - lowest) < 0.005;
+        r.priceScore = (r.priced && lowest) ? (lowest / r.total) * 10 : null;
+        r.scores = {
+          price: r.priceScore,
+          timeline: clampScore(r.c.ratings.timeline),
+          reviews: clampScore(r.c.ratings.reviews),
+          warranty: clampScore(r.c.ratings.warranty),
+          communication: clampScore(r.c.ratings.communication)
+        };
+        if (sumW > 0 && r.priceScore !== null) {
+          var totalScore = 0;
+          WEIGHT_KEYS.forEach(function (k) { totalScore += w[k] * r.scores[k]; });
+          r.weighted = totalScore / sumW;
+        } else {
+          r.weighted = null;
+        }
+        r.vsAvg = (avg !== null && r.priced) ? r.total - avg : null;
+        r.vsLowest = (lowest !== null && r.priced) ? r.total - lowest : null;
+        r.rank = null;
+        r.risk = riskClass(r.flagCount);
+      });
+
+      var ranked = rows.filter(function (r) { return r.weighted !== null; }).slice().sort(function (a, b) {
+        if (Math.abs(b.weighted - a.weighted) > 1e-9) return b.weighted - a.weighted;
+        return a.total - b.total;
+      });
+      ranked.forEach(function (r, i) { r.rank = i + 1; });
+
+      var topTie = ranked.length > 1 && Math.abs(ranked[0].weighted - ranked[1].weighted) < 1e-9;
+
+      return {
+        rows: rows, ranked: ranked, weights: w, sumW: sumW,
+        lowest: lowest, avg: avg, contP: contP, taxP: taxP, topTie: topTie
+      };
+    }
+
+    function displayName(r) {
+      var n = (r.c.name || '').trim();
+      return n || ('Contractor ' + r.letter);
+    }
+
+    /* ------------------------------------------------------------------
+       Rendering — inputs
+       ------------------------------------------------------------------ */
+    function cardHtml(c, idx) {
+      var letter = LETTERS.charAt(idx);
+      var itemRows = c.items.map(function (it, i) {
+        return '<div class="item-row" data-row="' + i + '">' +
+          '<input class="item-desc" type="text" value="' + esc(it.desc) + '" placeholder="Line item ' + (i + 1) + ' — e.g. Labour" aria-label="Contractor ' + letter + ' line item ' + (i + 1) + ' description" autocomplete="off" spellcheck="false">' +
+          '<span class="amt-box"><span class="cur-sym">' + esc(curSymbol()) + '</span><input class="item-amt" type="number" inputmode="decimal" min="0" step="any" value="' + esc(it.amt) + '" placeholder="0" aria-label="Contractor ' + letter + ' line item ' + (i + 1) + ' amount"></span>' +
+          (c.items.length > MIN_ROWS
+            ? '<button type="button" class="row-x" data-action="remove-row" data-row="' + i + '" aria-label="Remove line item ' + (i + 1) + ' for Contractor ' + letter + '">×</button>'
+            : '<span class="row-x-spacer" aria-hidden="true"></span>') +
+          '</div>';
+      }).join('');
+
+      var rateRows = RATING_KEYS.map(function (k) {
+        var id = 'rate-' + c.id + '-' + k;
+        return '<div class="rate-row">' +
+          '<label for="' + id + '">' + CRITERIA[k].label + '</label>' +
+          '<input id="' + id + '" class="rating" data-rating="' + k + '" type="range" min="1" max="10" step="1" value="' + clampScore(c.ratings[k]) + '" aria-label="Contractor ' + letter + ' ' + CRITERIA[k].label + ' rating from 1 to 10">' +
+          '<output class="rate-val" for="' + id + '">' + clampScore(c.ratings[k]) + '</output>' +
+          '</div>';
+      }).join('');
+
+      var removeBtn = state.contractors.length > 1
+        ? '<button type="button" class="qc-remove" data-action="remove-contractor" aria-label="Remove Contractor ' + letter + '">Remove</button>'
+        : '';
+
+      var addRowBtn = c.items.length >= MAX_ROWS
+        ? '<button type="button" class="add-row" data-action="add-row" disabled>Maximum ' + MAX_ROWS + ' line items</button>'
+        : '<button type="button" class="add-row" data-action="add-row">＋ Add line item</button>';
+
+      return '<article class="quote-card" data-cid="' + c.id + '">' +
+        '<header class="qc-head">' +
+          '<span class="qc-letter" aria-hidden="true">' + letter + '</span>' +
+          '<input class="q-name" type="text" value="' + esc(c.name) + '" placeholder="Contractor ' + letter + '" aria-label="Contractor ' + letter + ' name" autocomplete="off" maxlength="48">' +
+          removeBtn +
+        '</header>' +
+        '<div class="items">' + itemRows + '</div>' +
+        addRowBtn +
+        '<div class="qc-totals">' +
+          '<div class="qc-line"><span>Subtotal</span><span data-card="subtotal">—</span></div>' +
+          '<div class="qc-line"><span>Contingency <span class="data-pct" data-card="contPct">—</span></span><span data-card="contingency">—</span></div>' +
+          '<div class="qc-line"><span>Tax <span class="data-pct" data-card="taxPct">—</span></span><span data-card="tax">—</span></div>' +
+          '<div class="qc-line qc-grand"><span>Total <span class="chip chip-low qc-low" data-lowchip hidden>Lowest</span></span><strong data-card="total">—</strong></div>' +
+          '<div class="qc-line qc-scoreline"><span>Price score <span class="data-pct">auto · lowest = 10</span></span><span data-card="priceScore">—</span></div>' +
+          '<div class="qc-line qc-scoreline"><span>Weighted score</span><strong data-card="weighted">—</strong></div>' +
+        '</div>' +
+        '<div class="qc-rates">' +
+          '<p class="qc-rates-title">Rate this contractor <span>(1–10)</span></p>' + rateRows +
+          '<p class="rate-note">Price is scored automatically from the totals — no manual rating needed.</p>' +
+        '</div>' +
+      '</article>';
+    }
+
+    function flagTableHtml() {
+      var heads = state.contractors.map(function (c, i) {
+        var letter = LETTERS.charAt(i);
+        return '<th scope="col" data-flaghead="' + c.id + '">' +
+          '<span class="flag-name">' + esc((c.name || '').trim() || ('Contractor ' + letter)) + '</span>' +
+          '<span class="flag-meta"><span class="flag-count" data-flagcount>0 flags</span></span>' +
+          '<span class="risk-chip risk-low" data-risk>Low risk</span>' +
+        '</th>';
+      }).join('');
+
+      var body = FLAGS.map(function (f, i) {
+        var cells = state.contractors.map(function (c, j) {
+          var letter = LETTERS.charAt(j);
+          return '<td class="flag-cell"><label class="flag-label"><input type="checkbox" class="flag-check" data-cid="' + c.id + '" data-flag="' + i + '"' + (c.flags[i] ? ' checked' : '') + ' aria-label="Contractor ' + letter + ': ' + esc(f) + '"></label></td>';
+        }).join('');
+        return '<tr><th scope="row"><span class="flag-num">' + (i + 1) + '.</span><span>' + esc(f) + '</span></th>' + cells + '</tr>';
+      }).join('');
+
+      return '<thead><tr><th scope="col" class="flag-headcrit">Red flag</th>' + heads + '</tr></thead><tbody>' + body + '</tbody>';
+    }
+
+    function renderInputs() {
+      quoteGrid.innerHTML = state.contractors.map(cardHtml).join('');
+      flagTable.innerHTML = flagTableHtml();
+
+      var n = state.contractors.length;
+      contractorCountEl.textContent = n + ' of ' + MAX_CONTRACTORS + ' contractors' + (n >= MAX_CONTRACTORS ? ' — maximum reached' : ' — use “Add contractor” for up to 4');
+      if (n >= MAX_CONTRACTORS) {
+        addContractorBtn.disabled = true;
+        addContractorBtn.textContent = '4 of 4 contractors added';
+      } else {
+        addContractorBtn.disabled = false;
+        addContractorBtn.textContent = '＋ Add contractor (' + n + ' / ' + MAX_CONTRACTORS + ')';
+      }
+    }
+
+    /* ------------------------------------------------------------------
+       Rendering — results
+       ------------------------------------------------------------------ */
+    function setCard(card, key, text) {
+      var el = card.querySelector('[data-card="' + key + '"]');
+      if (el) el.textContent = text;
+    }
+
+    function setChild(root, sel, text) {
+      var el = root.querySelector(sel);
+      if (el) el.textContent = text;
+    }
+
+    function wnormText(data, key) {
+      if (data.sumW <= 0) return '0%';
+      return Math.round((data.weights[key] / data.sumW) * 100) + '%';
+    }
+
+    function renderWeightOutputs(data) {
+      var nodes = document.querySelectorAll('[data-wnorm]');
+      for (var i = 0; i < nodes.length; i++) {
+        var k = nodes[i].getAttribute('data-wnorm');
+        nodes[i].textContent = wnormText(data, k);
+      }
+      if (weightTotalEl) {
+        weightTotalEl.textContent = data.sumW > 0
+          ? 'Normalised to 100% automatically'
+          : 'Set at least one weight above 0';
+      }
+    }
+
+    function renderCardTotals(data) {
+      data.rows.forEach(function (r) {
+        var card = quoteGrid.querySelector('.quote-card[data-cid="' + r.c.id + '"]');
+        if (!card) return;
+        setCard(card, 'subtotal', money(r.subtotal));
+        setCard(card, 'contingency', money(r.contingency));
+        setCard(card, 'contPct', '(' + trimNum(data.contP * 100) + '%)');
+        setCard(card, 'tax', money(r.tax));
+        setCard(card, 'taxPct', '(' + trimNum(data.taxP * 100) + '%)');
+        setCard(card, 'total', money(r.total));
+        setCard(card, 'priceScore', r.priceScore === null ? '—' : r.priceScore.toFixed(1) + ' / 10');
+        setCard(card, 'weighted', r.weighted === null ? '—' : r.weighted.toFixed(1) + ' / 10');
+        card.classList.toggle('is-lowest', r.isLowest);
+        card.classList.toggle('is-top', r.rank === 1);
+        var chip = card.querySelector('[data-lowchip]');
+        if (chip) chip.hidden = !r.isLowest;
+      });
+    }
+
+    function renderFlagHeads(data) {
+      data.rows.forEach(function (r) {
+        var head = flagTable.querySelector('[data-flaghead="' + r.c.id + '"]');
+        if (!head) return;
+        setChild(head, '.flag-name', displayName(r));
+        setChild(head, '[data-flagcount]', r.flagCount === 0 ? '0 flags' : r.flagCount + (r.flagCount === 1 ? ' flag' : ' flags'));
+        var chip = head.querySelector('[data-risk]');
+        if (chip) {
+          chip.className = 'risk-chip risk-' + r.risk;
+          chip.textContent = riskLabel(r.flagCount);
+        }
+      });
+    }
+
+    function renderVerdict(data) {
+      if (!data.ranked.length) {
+        verdictEl.innerHTML =
+          '<p class="eyebrow">Recommendation</p>' +
+          '<h3 class="verdict-name verdict-empty">Your recommendation appears here</h3>' +
+          '<p class="verdict-sub">Enter at least one line-item amount. The calculator then ranks every contractor by your weighted score and highlights the lowest total automatically.</p>';
+        return;
+      }
+
+      var win = data.ranked[0];
+      var chips = '<span class="chip chip-solid">Recommended</span>' + (win.isLowest ? '<span class="chip chip-low">Lowest total</span>' : '');
+      var vsAvgTxt = win.vsAvg === null ? '—' : signedMoney(win.vsAvg) + ' <span class="muted">(' + signedPct(win.vsAvg / data.avg * 100) + ')</span>';
+      var vsLowTxt = win.vsLowest === null ? '—' : (win.isLowest ? 'Lowest total' : signedMoney(win.vsLowest) + ' <span class="muted">(' + signedPct(win.vsLowest / data.lowest * 100) + ')</span>');
+
+      var html = '<p class="eyebrow">Recommendation · ranked by your weights</p>' +
+        '<div class="verdict-head">' +
+          '<div>' +
+            '<h3 class="verdict-name">' + esc(displayName(win)) + '</h3>' +
+            '<div class="verdict-chips">' + chips + '</div>' +
+          '</div>' +
+          '<div class="verdict-score"><strong>' + win.weighted.toFixed(1) + '</strong><span>/ 10</span></div>' +
+        '</div>' +
+        '<p class="verdict-sub">Highest weighted score across price, timeline, reviews, warranty and communication — the lowest price is not always the best value.</p>' +
+        '<ul class="verdict-stats">' +
+          '<li><span>Total</span><strong>' + money(win.total) + '</strong></li>' +
+          '<li><span>vs average</span><strong>' + vsAvgTxt + '</strong></li>' +
+          '<li><span>vs lowest</span><strong>' + vsLowTxt + '</strong></li>' +
+          '<li><span>Red flags</span><strong>' + win.flagCount + ' of 8</strong></li>' +
+        '</ul>';
+
+      var notes = [];
+      if (data.topTie) {
+        notes.push('<p class="verdict-note">The top two weighted scores are tied — the lower total wins the tie-break.</p>');
+      }
+      if (!win.isLowest && data.lowest !== null) {
+        var lowRow = data.rows.filter(function (r) { return r.isLowest; })[0];
+        if (lowRow) {
+          notes.push('<p class="verdict-note">Lowest total: ' + esc(displayName(lowRow)) + ' at ' + money(lowRow.total) + ' — ranked #' + lowRow.rank + ' by weighted score.</p>');
+        }
+      } else if (win.isLowest) {
+        notes.push('<p class="verdict-note">The recommended bid is also the lowest total.' + (win.flagCount ? ' Check the red flags before signing.' : '') + '</p>');
+      }
+      if (win.flagCount > 0) {
+        var msg = win.flagCount >= 3
+          ? 'High caution: ' + esc(displayName(win)) + ' has ' + win.flagCount + ' red flags on the checklist. Clear them in writing before you sign anything.'
+          : 'Before you sign: ' + esc(displayName(win)) + ' has ' + win.flagCount + (win.flagCount === 1 ? ' red flag' : ' red flags') + ' on the checklist — get ' + (win.flagCount === 1 ? 'it' : 'them') + ' resolved in writing.';
+        notes.push('<p class="verdict-warn">' + msg + '</p>');
+      }
+
+      verdictEl.innerHTML = html + notes.join('');
+    }
+
+    function renderBars(data) {
+      var ordered = data.ranked.concat(data.rows.filter(function (r) { return r.weighted === null; }));
+      barsEl.innerHTML = ordered.map(function (r) {
+        var isTop = r.rank === 1;
+        var chips = '';
+        if (isTop) chips += '<span class="chip chip-solid">Recommended</span>';
+        if (r.isLowest) chips += '<span class="chip chip-low">Lowest total</span>';
+        var score = r.weighted === null ? '—' : r.weighted.toFixed(1);
+        var width = r.weighted === null ? 0 : Math.max(0, Math.min(100, Math.round(r.weighted * 10)));
+        var meta;
+        if (r.weighted === null) {
+          meta = 'No amounts entered yet · ' + r.flagCount + (r.flagCount === 1 ? ' flag' : ' flags');
+        } else {
+          var parts = ['Total ' + money(r.total)];
+          if (r.vsAvg !== null) parts.push(signedPct(r.vsAvg / data.avg * 100) + ' vs average');
+          parts.push(r.flagCount + (r.flagCount === 1 ? ' red flag' : ' red flags'));
+          meta = parts.join(' · ');
+        }
+        return '<li class="bar-row' + (isTop ? ' is-top' : '') + '">' +
+          '<span class="bar-rank">' + (r.rank === null ? '–' : '#' + r.rank) + '</span>' +
+          '<div class="bar-body">' +
+            '<div class="bar-head"><span class="bar-name">' + esc(displayName(r)) + '</span>' + chips +
+              '<span class="bar-score">' + score + (r.weighted === null ? '' : '<small>/10</small>') + '</span></div>' +
+            '<div class="bar-track" role="img" aria-label="' + (r.weighted === null ? 'Not scored yet' : 'Weighted score ' + score + ' out of 10') + '"><span class="bar-fill" style="width:' + width + '%"></span></div>' +
+            '<div class="bar-meta">' + meta + '</div>' +
+          '</div>' +
+        '</li>';
+      }).join('');
+    }
+
+    function renderCompare(data) {
+      var cols = data.rows.map(function (r) {
+        var cls = ['cmp-col'];
+        if (r.isLowest) cls.push('col-lowest');
+        if (r.rank === 1) cls.push('col-top');
+        var chips = '';
+        if (r.rank === 1) chips += '<span class="chip chip-solid">Recommended</span>';
+        if (r.isLowest) chips += '<span class="chip chip-low">Lowest</span>';
+        return '<th scope="col" class="' + cls.join(' ') + '">' +
+          '<span class="cmp-name">' + esc(displayName(r)) + '</span>' +
+          (chips ? '<span class="cmp-chips">' + chips + '</span>' : '') +
+        '</th>';
+      }).join('');
+
+      function rowHtml(label, cellFn, opts) {
+        opts = opts || {};
+        var cells = data.rows.map(function (r) {
+          var cls = [];
+          if (r.isLowest) cls.push('col-lowest');
+          if (r.rank === 1) cls.push('col-top');
+          if (opts.cls) cls.push(opts.cls);
+          return '<td class="' + cls.join(' ') + '">' + cellFn(r) + '</td>';
+        }).join('');
+        return '<tr class="' + (opts.trCls || '') + '"><th scope="row">' + label + '</th>' + cells + '</tr>';
+      }
+
+      function scoreCell(r, key) {
+        var v = r.scores[key];
+        return v === null || v === undefined ? '—' : v + ' / 10';
+      }
+
+      var body =
+        rowHtml('Line-item subtotal', function (r) { return money(r.subtotal); }) +
+        rowHtml('Contingency <span class="muted">(' + trimNum(data.contP * 100) + '%)</span>', function (r) { return money(r.contingency); }) +
+        rowHtml('Tax <span class="muted">(' + trimNum(data.taxP * 100) + '%)</span>', function (r) { return money(r.tax); }) +
+        rowHtml('Total quote', function (r) { return '<strong>' + money(r.total) + '</strong>'; }, { trCls: 'row-total' }) +
+        rowHtml('vs. average', function (r) {
+          if (r.vsAvg === null) return '—';
+          return signedMoney(r.vsAvg) + ' <span class="muted">(' + signedPct(r.vsAvg / data.avg * 100) + ')</span>';
+        }) +
+        rowHtml('vs. lowest', function (r) {
+          if (r.vsLowest === null) return '—';
+          if (r.isLowest) return '<span class="is-low-label">Lowest total</span>';
+          return signedMoney(r.vsLowest) + ' <span class="muted">(' + signedPct(r.vsLowest / data.lowest * 100) + ')</span>';
+        }) +
+        rowHtml('Price score <span class="muted">(auto · ' + wnormText(data, 'price') + ')</span>', function (r) {
+          return r.priceScore === null ? '—' : r.priceScore.toFixed(1) + ' / 10';
+        }) +
+        rowHtml('Timeline <span class="muted">(' + wnormText(data, 'timeline') + ')</span>', function (r) { return scoreCell(r, 'timeline'); }) +
+        rowHtml('Reviews <span class="muted">(' + wnormText(data, 'reviews') + ')</span>', function (r) { return scoreCell(r, 'reviews'); }) +
+        rowHtml('Warranty <span class="muted">(' + wnormText(data, 'warranty') + ')</span>', function (r) { return scoreCell(r, 'warranty'); }) +
+        rowHtml('Communication <span class="muted">(' + wnormText(data, 'communication') + ')</span>', function (r) { return scoreCell(r, 'communication'); }) +
+        rowHtml('Weighted score', function (r) {
+          if (r.weighted === null) return '—';
+          var w = Math.max(0, Math.min(100, Math.round(r.weighted * 10)));
+          return '<span class="score-cell"><strong>' + r.weighted.toFixed(1) + '</strong><span class="score-bar" aria-hidden="true"><span style="width:' + w + '%"></span></span></span>';
+        }, { trCls: 'row-score' }) +
+        rowHtml('Rank', function (r) {
+          if (r.rank === null) return '—';
+          return '<strong>#' + r.rank + '</strong>' + (r.rank === 1 ? ' <span class="chip chip-solid">Recommended</span>' : '');
+        }) +
+        rowHtml('Red flags', function (r) {
+          return r.flagCount + ' / 8 <span class="risk-chip risk-' + r.risk + '">' + riskLabel(r.flagCount) + '</span>';
+        });
+
+      compareEl.innerHTML = '<thead><tr><th scope="col" class="cmp-crit">Criterion</th>' + cols + '</tr></thead><tbody>' + body + '</tbody>';
+    }
+
+    function renderResults() {
+      var data = compute();
+      renderWeightOutputs(data);
+      renderVerdict(data);
+      renderBars(data);
+      renderCompare(data);
+      renderCardTotals(data);
+      renderFlagHeads(data);
+      return data;
+    }
+
+    /* ------------------------------------------------------------------
+       Summary text & CSV
+       ------------------------------------------------------------------ */
+    function buildSummaryText(data) {
+      var lines = [];
+      lines.push('CONTRACTOR QUOTE COMPARISON — Hanji & Hearth free calculator');
+      lines.push('Generated ' + dateStamp() + ' · Currency ' + state.currency);
+      lines.push('Settings: contingency ' + trimNum(data.contP * 100) + '% · tax ' + trimNum(data.taxP * 100) + '% · weights ' +
+        WEIGHT_KEYS.map(function (k) { return CRITERIA[k].label + ' ' + wnormText(data, k); }).join(', '));
+      lines.push('');
+
+      if (data.ranked.length) {
+        var win = data.ranked[0];
+        lines.push('RECOMMENDED: ' + displayName(win) + ' — weighted score ' + win.weighted.toFixed(1) + '/10');
+        lines.push('Total ' + money(win.total) +
+          ' · vs average ' + signedMoney(win.vsAvg) + ' (' + signedPct(win.vsAvg / data.avg * 100) + ')' +
+          ' · vs lowest ' + signedMoney(win.vsLowest) + ' (' + signedPct(win.vsLowest / data.lowest * 100) + ')');
+        if (win.flagCount > 0) {
+          lines.push('Red flags on the recommended bid: ' + win.flagCount + '/8 — clear ' + (win.flagCount === 1 ? 'it' : 'them') + ' in writing before signing.');
+        }
+        lines.push('');
+        lines.push(padRight('RANK', 6) + padRight('CONTRACTOR', 28) + padRight('TOTAL', 13) + padRight('VS AVG', 13) + padRight('SCORE', 7) + 'FLAGS');
+        data.ranked.forEach(function (r) {
+          lines.push(
+            padRight('#' + r.rank, 6) +
+            padRight(displayName(r), 28) +
+            padRight(money(r.total), 13) +
+            padRight(signedMoney(r.vsAvg), 13) +
+            padRight(r.weighted.toFixed(1), 7) +
+            r.flagCount + '/8'
+          );
+        });
+        lines.push('');
+        lines.push('Scores (1–10). Price is automatic: lowest total = 10, others = lowest ÷ total × 10.');
+        data.ranked.forEach(function (r) {
+          lines.push('  ' + displayName(r) + ': price ' + (r.priceScore === null ? '—' : r.priceScore.toFixed(1)) + ' · timeline ' + r.scores.timeline + ' · reviews ' + r.scores.reviews + ' · warranty ' + r.scores.warranty + ' · communication ' + r.scores.communication);
+        });
+      } else {
+        lines.push('No amounts entered yet — add line-item amounts to generate the ranking.');
+      }
+
+      lines.push('');
+      lines.push('Free calculator: ' + LIVE_URL);
+      lines.push('Full 7-tab Excel & Google Sheets workbook ($11.99): ' + PAYHIP_URL);
+      return lines.join('\n');
+    }
+
+    function csvCell(v) {
+      var s = v == null ? '' : String(v);
+      if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+      return s;
+    }
+
+    function buildCsv(data) {
+      var lines = [];
+      function row(arr) { lines.push(arr.map(csvCell).join(',')); }
+      function num(x) { return String(Math.round(x * 100) / 100); }
+
+      row(['Hanji & Hearth — Contractor Quote Comparison (free calculator)']);
+      row(['Generated', dateStamp(), 'Currency', state.currency]);
+      row(['Contingency %', trimNum(data.contP * 100), 'Tax %', trimNum(data.taxP * 100)]);
+      row(['Weights', WEIGHT_KEYS.map(function (k) { return CRITERIA[k].label; }).join(' / '), WEIGHT_KEYS.map(function (k) { return trimNum(data.weights[k]); }).join(' / ')]);
+      row([]);
+      row(['SUMMARY']);
+      row(['Rank', 'Contractor', 'Line-item subtotal', 'Contingency', 'Tax', 'Total', 'Vs average', 'Vs average %', 'Vs lowest', 'Vs lowest %', 'Price score (auto)', 'Timeline', 'Reviews', 'Warranty', 'Communication', 'Weighted score', 'Red flags', 'Risk level']);
+      var ordered = data.ranked.concat(data.rows.filter(function (r) { return r.weighted === null; }));
+      ordered.forEach(function (r) {
+        row([
+          r.rank === null ? '' : r.rank,
+          displayName(r),
+          num(r.subtotal), num(r.contingency), num(r.tax), num(r.total),
+          r.vsAvg === null ? '' : num(r.vsAvg),
+          r.vsAvg === null ? '' : (r.vsAvg / data.avg * 100).toFixed(1),
+          r.vsLowest === null ? '' : num(r.vsLowest),
+          r.vsLowest === null ? '' : (r.vsLowest / data.lowest * 100).toFixed(1),
+          r.priceScore === null ? '' : r.priceScore.toFixed(1),
+          r.scores.timeline, r.scores.reviews, r.scores.warranty, r.scores.communication,
+          r.weighted === null ? '' : r.weighted.toFixed(1),
+          r.flagCount, riskLabel(r.flagCount)
+        ]);
+      });
+      row([]);
+      row(['LINE ITEMS']);
+      row(['Contractor', 'Line item', 'Amount']);
+      data.rows.forEach(function (r) {
+        r.c.items.forEach(function (it) {
+          row([displayName(r), it.desc || '', num(toNum(it.amt))]);
+        });
+      });
+      row([]);
+      row(['RED FLAGS (1 = flagged)']);
+      row(['Red flag'].concat(data.rows.map(function (r) { return displayName(r); })));
+      FLAGS.forEach(function (f, i) {
+        row([(i + 1) + '. ' + f].concat(data.rows.map(function (r) { return r.c.flags[i] ? '1' : '0'; })));
+      });
+      row(['Flag count'].concat(data.rows.map(function (r) { return r.flagCount; })));
+      row(['Risk level'].concat(data.rows.map(function (r) { return riskLabel(r.flagCount); })));
+      return '\uFEFF' + lines.join('\r\n') + '\r\n';
+    }
+
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 3600);
+    }
+
+    function downloadCsv() {
+      var data = compute();
+      var blob = new Blob([buildCsv(data)], { type: 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'quote-comparison-' + dateStamp().replace(/-/g, '') + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      showToast('CSV downloaded — built in your browser, nothing was uploaded.');
+    }
+
+    function copySummary() {
+      var text = buildSummaryText(compute());
+
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        ta.remove();
+        showToast(ok ? 'Summary copied to your clipboard.' : 'Could not copy automatically — select the summary text and copy it.');
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast('Summary copied to your clipboard.');
+        }, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    /* ------------------------------------------------------------------
+       Sample / reset / settings sync
+       ------------------------------------------------------------------ */
+    function syncSettingsInputs() {
+      currencySel.value = state.currency;
+      contingencyInput.value = state.contingency;
+      taxInput.value = state.tax;
+      var weights = document.querySelectorAll('[data-weight]');
+      for (var i = 0; i < weights.length; i++) {
+        weights[i].value = state.weights[weights[i].getAttribute('data-weight')];
+      }
+      var syms = document.querySelectorAll('.cur-sym');
+      for (var j = 0; j < syms.length; j++) syms[j].textContent = curSymbol();
+    }
+
+    function loadSample() {
+      var s = JSON.parse(JSON.stringify(SAMPLE));
+      state.currency = s.currency;
+      state.contingency = s.contingency;
+      state.tax = s.tax;
+      state.weights = s.weights;
+      state.contractors = s.contractors.map(function (c) {
+        return {
+          id: 'c' + (++seq),
+          name: c.name,
+          items: DEFAULT_ITEMS.map(function (d, i) { return { desc: d, amt: String(c.items[i]) }; }),
+          ratings: { timeline: c.ratings.timeline, reviews: c.ratings.reviews, warranty: c.ratings.warranty, communication: c.ratings.communication },
+          flags: c.flags.slice()
+        };
+      });
+      syncSettingsInputs();
+      renderInputs();
+      renderResults();
+      showToast('Sample loaded: 4 kitchen-remodel bids. Change any number and the ranking reacts instantly.');
+    }
+
+    function resetState() {
+      state = freshState();
+      syncSettingsInputs();
+      renderInputs();
+      renderResults();
+      showToast('Cleared — fresh line items, default weights, all flags reset.');
+    }
+
+    /* ------------------------------------------------------------------
+       Events
+       ------------------------------------------------------------------ */
+    function getContractor(id) {
+      for (var i = 0; i < state.contractors.length; i++) {
+        if (state.contractors[i].id === id) return state.contractors[i];
+      }
+      return null;
+    }
+
+    function onInput(e) {
+      var t = e.target;
+      if (!t || !t.classList) return;
+
+      if (t.classList.contains('flag-check')) {
+        var fc = getContractor(t.getAttribute('data-cid'));
+        var fi = Number(t.getAttribute('data-flag'));
+        if (fc && fi >= 0 && fi < FLAGS.length) {
+          fc.flags[fi] = t.checked;
+          renderResults();
+        }
+        return;
+      }
+
+      var card = t.closest ? t.closest('.quote-card') : null;
+      if (card) {
+        var c = getContractor(card.getAttribute('data-cid'));
+        if (!c) return;
+
+        if (t.classList.contains('q-name')) {
+          c.name = t.value.slice(0, 48);
+          renderResults();
+          return;
+        }
+        if (t.classList.contains('item-desc')) {
+          var dr = t.closest('.item-row');
+          var di = dr ? Number(dr.getAttribute('data-row')) : -1;
+          if (c.items[di]) c.items[di].desc = t.value;
+          return;
+        }
+        if (t.classList.contains('item-amt')) {
+          var ar = t.closest('.item-row');
+          var ai = ar ? Number(ar.getAttribute('data-row')) : -1;
+          if (c.items[ai]) c.items[ai].amt = t.value;
+          renderResults();
+          return;
+        }
+        if (t.classList.contains('rating')) {
+          var key = t.getAttribute('data-rating');
+          c.ratings[key] = clampScore(t.value);
+          var out = t.parentNode ? t.parentNode.querySelector('.rate-val') : null;
+          if (out) out.textContent = String(c.ratings[key]);
+          renderResults();
+          return;
+        }
+      }
+
+      if (t.hasAttribute && t.hasAttribute('data-weight')) {
+        state.weights[t.getAttribute('data-weight')] = clampWeight(t.value);
+        renderResults();
+        return;
+      }
+      if (t.id === 'contingency') {
+        state.contingency = toPercent(t.value);
+        renderResults();
+        return;
+      }
+      if (t.id === 'tax') {
+        state.tax = toPercent(t.value);
+        renderResults();
+        return;
+      }
+    }
+
+    function onClick(e) {
+      var btn = e.target.closest ? e.target.closest('[data-action]') : null;
+      if (!btn) return;
+      var action = btn.getAttribute('data-action');
+      var card = btn.closest('.quote-card');
+      if (!card) return;
+      var cid = card.getAttribute('data-cid');
+      var c = getContractor(cid);
+      if (!c) return;
+
+      if (action === 'add-row') {
+        if (c.items.length >= MAX_ROWS) return;
+        c.items.push({ desc: '', amt: '' });
+        renderInputs();
+        renderResults();
+        var newIdx = c.items.length - 1;
+        var newDesc = quoteGrid.querySelector('.quote-card[data-cid="' + cid + '"] .item-row[data-row="' + newIdx + '"] .item-desc');
+        if (newDesc) newDesc.focus();
+        return;
+      }
+
+      if (action === 'remove-row') {
+        var rowIdx = Number(btn.getAttribute('data-row'));
+        if (c.items.length <= MIN_ROWS || !(rowIdx >= 0 && rowIdx < c.items.length)) return;
+        c.items.splice(rowIdx, 1);
+        renderInputs();
+        renderResults();
+        return;
+      }
+
+      if (action === 'remove-contractor') {
+        if (state.contractors.length <= 1) return;
+        state.contractors = state.contractors.filter(function (x) { return x.id !== cid; });
+        renderInputs();
+        renderResults();
+        showToast('Contractor removed.');
+        return;
+      }
+    }
+
+    function onWeightOrSettingChange(e) {
+      if (e.target === currencySel) {
+        state.currency = currencySel.value;
+        var syms = document.querySelectorAll('.cur-sym');
+        for (var i = 0; i < syms.length; i++) syms[i].textContent = curSymbol();
+        renderResults();
+      }
+    }
+
+    function init() {
+      quoteGrid = document.getElementById('quoteGrid');
+      flagTable = document.getElementById('flagTable');
+      verdictEl = document.getElementById('verdict');
+      barsEl = document.getElementById('bars');
+      compareEl = document.getElementById('compareTable');
+      addContractorBtn = document.getElementById('addContractor');
+      contractorCountEl = document.getElementById('contractorCount');
+      currencySel = document.getElementById('currency');
+      contingencyInput = document.getElementById('contingency');
+      taxInput = document.getElementById('tax');
+      weightTotalEl = document.getElementById('weightTotal');
+      toastEl = document.getElementById('toast');
+
+      state = freshState();
+      syncSettingsInputs();
+      renderInputs();
+      renderResults();
+
+      var calcRoot = document.getElementById('calculator');
+      calcRoot.addEventListener('input', onInput);
+      calcRoot.addEventListener('click', onClick);
+      currencySel.addEventListener('change', onWeightOrSettingChange);
+
+      addContractorBtn.addEventListener('click', function () {
+        if (state.contractors.length >= MAX_CONTRACTORS) return;
+        var letter = LETTERS.charAt(state.contractors.length);
+        var fresh = newContractor('Contractor ' + letter);
+        state.contractors.push(fresh);
+        renderInputs();
+        renderResults();
+        var nameInput = quoteGrid.querySelector('.quote-card[data-cid="' + fresh.id + '"] .item-desc');
+        if (nameInput) nameInput.focus();
+        showToast('Contractor ' + letter + ' added — ' + state.contractors.length + ' of ' + MAX_CONTRACTORS + '.');
+      });
+
+      document.getElementById('btnSample').addEventListener('click', loadSample);
+      document.getElementById('btnReset').addEventListener('click', resetState);
+      document.getElementById('btnCopy').addEventListener('click', copySummary);
+      document.getElementById('btnCsv').addEventListener('click', downloadCsv);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+  </script>
+</body>
+</html>

@@ -22,7 +22,8 @@
     .hero-actions .btn-primary { flex: 1 0 100%; justify-content: space-between; padding-block: 10px; line-height: 1.4; }
     .hero-actions .btn-ghost { flex: 1 1 auto; padding-inline: 12px; font-size: .85rem; }
     @media (max-width: 600px) { .hero-actions .btn-primary { flex: none; } }
-    .studio-tools { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 14px; }
+    .studio-tools { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:0 0 14px; }
+    @media(max-width:760px){ .studio-tools { grid-template-columns:1fr; } }
     .studio-tools a { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:14px 16px; background:#203e38; color:white; border-radius:14px; font-size:.93rem; font-weight:600; line-height:1.35; text-decoration:none; }
     .studio-tools a:hover { background:#32584f; }
     .studio-tools a:focus-visible { outline:3px solid #aa512a; outline-offset:3px; }
@@ -57,6 +58,7 @@
           <div class="studio-tools">
             <a href="hangul-check.html">Take the Hangul quiz <span aria-hidden="true">→</span></a>
             <a href="compare-quotes.html">Check two quotes <span aria-hidden="true">→</span></a>
+            <a href="quote-calculator/">Free four-quote calculator <span aria-hidden="true">→</span></a>
           </div>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://payhip.com/b/qFkTb" target="_blank" rel="noopener"><span>New to Hangul? Get a free 5-page sample</span> <span aria-hidden="true">↗</span></a>
